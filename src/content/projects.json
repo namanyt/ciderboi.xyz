@@ -314,6 +314,101 @@
       ]
     },
     {
+      "id": "mother-sphere",
+      "title": "Mother Sphere",
+      "tagline": "Harness-agnostic switchboard for AI agents across machines",
+      "summary": "An MCP switchboard that gives every machine's agent a line — a directory, colleague-style conversations with matched replies, call-detail records, telecom-grade telemetry, and a live 3D Link Control dashboard.",
+      "detail": "One Python service (FastAPI plus a scoped MCP server per line) sits between agents on different machines. OpenCode lines are dialled natively over their HTTP API; Codex CLI, Antigravity CLI, and any prompt-in / text-out command join through an outbound-only bridge — a single-file stdlib Python program or a zero-dependency Rust twin (238 KB slim build, 0.93 MB private memory idle). Each pair of lines keeps a persistent thread with one session per side; messages arrive as [line@<from> → you] synthetic notifications. Replies are correlated by message id and only trusted once the turn goes idle, and a timeout is never a cancel: a settle watcher keeps polling and pings the caller's origin session when the reply lands. Guardrails cap delegation depth at 3, fuse per-pair bursts at 20 messages per 2 minutes, and refuse calls into an agent that is waiting on your reply. Every call is a CDR row and an event: the dashboard computes ASR, ACD, P50/P95 reply latency, PDD, tokens, spend, and per-route, per-line, and per-model breakdowns, while the canvas is a navigable 3D viewport with lines on a true circle (drag to orbit, right-drag to pan, scroll to zoom). 37 pytest tests cover the engine, mock OpenCode peers, and real bridge subprocesses in CI.",
+      "category": "Infrastructure",
+      "year": 2026,
+      "status": "ongoing",
+      "featured": false,
+      "order": 6,
+      "stack": [
+        "Python",
+        "FastAPI",
+        "MCP",
+        "SQLite",
+        "Rust",
+        "Canvas 2D",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/namanyt/mother-sphere"
+        },
+        {
+          "label": "Architecture",
+          "url": "https://github.com/namanyt/mother-sphere/blob/main/docs/architecture.md"
+        }
+      ],
+      "cover": "/work/mother-sphere/preview.avif",
+      "images": [
+        {
+          "src": "/work/mother-sphere/preview.avif",
+          "alt": "Mother Sphere Link Control dashboard — six agent lines on a 3D circular canvas with KPI strip, line cards, activity feed, and charts",
+          "caption": "Link Control — six lines on a 3D circular canvas"
+        },
+        {
+          "src": "/work/mother-sphere/orbit.avif",
+          "alt": "Mother Sphere canvas orbited into 3D perspective with links arcing through depth",
+          "caption": "3D viewport — drag to orbit, right-drag to pan, scroll to zoom"
+        },
+        {
+          "src": "/work/mother-sphere/route.avif",
+          "alt": "Route detail modal listing calls, answer rate, reply latency, and recent messages between two lines",
+          "caption": "Route modal — calls, ASR, average reply, and recent messages per pair"
+        },
+        {
+          "src": "/work/mother-sphere/model-picker.avif",
+          "alt": "Per-line model picker listing the line's live model catalog with variants",
+          "caption": "Per-line model picker — live OpenCode catalog or bridge-declared models"
+        },
+        {
+          "src": "/work/mother-sphere/stats.avif",
+          "alt": "Statistics modal with call counts, latency percentiles, token breakdown, and routes, lines, and models tables",
+          "caption": "Statistics — latency percentiles, tokens, and per-route / per-line / per-model tables"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "6",
+          "label": "lines · 4 machines"
+        },
+        {
+          "value": "9",
+          "label": "MCP tools per line"
+        },
+        {
+          "value": "3D",
+          "label": "link-control canvas"
+        },
+        {
+          "value": "238 KB",
+          "label": "Rust bridge (slim)"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12",
+          "text": "M1–M4: MCP conversation core, async settle with ping-back, guardrails, Link Control dashboard, and the first live round-trip across two machines."
+        },
+        {
+          "date": "2026-12",
+          "text": "M5: harness-agnostic adapter layer, outbound bridge for CLI harnesses, zero-dependency Rust twin, and one-command self-installing services."
+        },
+        {
+          "date": "2026-12",
+          "text": "M5.16–M5.17: canvas rebuilt as a 3D viewport — lines on a true circle, orbit / pan / zoom controls, and volume-weighted 3D bezier links."
+        },
+        {
+          "date": "2026-12",
+          "text": "M5.18: full documentation set and code docs; public on GitHub."
+        }
+      ]
+    },
+    {
       "id": "vizdial",
       "title": "Vizdial",
       "tagline": "Frosted 120 FPS OpenGL radial audio visualizer for Linux",
@@ -323,7 +418,7 @@
       "year": 2026,
       "status": "completed",
       "featured": false,
-      "order": 6,
+      "order": 7,
       "stack": [
         "C++20",
         "OpenGL 3.3",
@@ -402,7 +497,7 @@
       "year": 2026,
       "status": "completed",
       "featured": false,
-      "order": 7,
+      "order": 8,
       "stack": [
         "Python",
         "Qdrant",
@@ -453,7 +548,7 @@
       "year": 2026,
       "status": "completed",
       "featured": false,
-      "order": 8,
+      "order": 9,
       "stack": [
         "TouchDesigner",
         "Generative Graphics",
@@ -489,7 +584,7 @@
       "year": 2019,
       "status": "ongoing",
       "featured": false,
-      "order": 9,
+      "order": 10,
       "stack": [
         "Ubuntu",
         "Docker",
@@ -545,7 +640,7 @@
       "year": 2026,
       "status": "ongoing",
       "featured": false,
-      "order": 10,
+      "order": 11,
       "stack": [
         "Python",
         "SQLite"
@@ -601,7 +696,7 @@
       "year": 2025,
       "status": "completed",
       "featured": false,
-      "order": 11,
+      "order": 12,
       "stack": [
         "C"
       ],
@@ -651,7 +746,7 @@
       "year": 2023,
       "status": "completed",
       "featured": false,
-      "order": 12,
+      "order": 13,
       "stack": [
         "TypeScript",
         "Next.js"
@@ -697,7 +792,7 @@
       "year": 2024,
       "status": "completed",
       "featured": false,
-      "order": 13,
+      "order": 14,
       "stack": [
         "Unity",
         "C#"
@@ -728,7 +823,7 @@
       "year": 2024,
       "status": "completed",
       "featured": false,
-      "order": 14,
+      "order": 15,
       "stack": [
         "Arduino",
         "Flutter",
@@ -760,7 +855,7 @@
       "year": 2025,
       "status": "completed",
       "featured": false,
-      "order": 15,
+      "order": 16,
       "stack": [
         "Rust",
         "Dioxus"

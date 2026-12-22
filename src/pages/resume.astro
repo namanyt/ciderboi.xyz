@@ -6,7 +6,7 @@ import { profilePageSchema } from "../lib/seo";
 const experiences = getExperiences().filter((e) => e.title !== "Programmer");
 const skills = getSkillGroups();
 const featured = [...getProjects()]
-  .filter((p) => p.featured || p.id === "collective-brain")
+  .filter((p) => p.featured || p.id === "collective-brain" || p.id === "mother-sphere")
   .sort((a, b) => b.year - a.year || a.order - b.order)
   .slice(0, 6);
 const awards = getProjects().filter((p) => /place/i.test(p.log.map((l) => l.text).join(" ")));

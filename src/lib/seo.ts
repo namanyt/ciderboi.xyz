@@ -9,7 +9,7 @@ import {
 } from "./content";
 
 const origin = site.url.replace(/\/$/, "");
-const SITE_UPDATED_AT = "2026-11-28";
+const SITE_UPDATED_AT = "2026-12-22";
 
 export const personId = `${origin}/#person`;
 export const websiteId = `${origin}/#website`;
@@ -415,6 +415,7 @@ export type SitemapRoute = {
 };
 
 function latestProjectDate(project: Project): string {
+  if (project.id === "mother-sphere") return "2026-12-22";
   if (project.id === "vizdial") return "2026-11-27";
   if (project.id === "gamma-1d5-300b") return "2026-11-24";
   const dates = project.log
