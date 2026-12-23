@@ -9,7 +9,10 @@ const featured = [...getProjects()]
   .filter((p) => p.featured || p.id === "collective-brain" || p.id === "mother-sphere")
   .sort((a, b) => b.year - a.year || a.order - b.order)
   .slice(0, 6);
-const awards = getProjects().filter((p) => /place/i.test(p.log.map((l) => l.text).join(" ")));
+const awards = getProjects().flatMap((project) => {
+  const lines = project.log.map((l) => l.text).filter((text) => /place|world record/i.test(text));
+  return lines.length ? [{ project, text: lines.join(" ") }] : [];
+});
 const gh = site.socials.find((s) => s.label === "GitHub");
 const li = site.socials.find((s) => s.label === "LinkedIn");
 ---
@@ -234,19 +237,19 @@ const li = site.socials.find((s) => s.label === "LinkedIn");
       <section class="border-t border-paper/10 py-8">
         <h2 class="label-mono text-[11px] text-paper">Awards &amp; placements</h2>
         <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-          {awards.map((p) => (
+          {awards.map(({ project, text }) => (
             <li class="border border-paper/10 bg-white/[0.015] p-4">
               <div class="flex items-baseline justify-between gap-2">
                 <a
-                  href={`/work/${p.id}`}
+                  href={`/work/${project.id}`}
                   class="inline-flex min-h-[36px] items-center font-serif text-xl leading-[1.15] text-paper transition-colors hover:text-ember"
                 >
-                  {p.title}
+                  {project.title}
                 </a>
-                <span class="label-mono text-[10.5px] text-ember">{p.year}</span>
+                <span class="label-mono text-[10.5px] text-ember">{project.year}</span>
               </div>
               <p class="mt-1.5 text-[13px] leading-relaxed text-paper-dim">
-                {p.log.map((l) => l.text).join(" ")}
+                {text}
               </p>
             </li>
           ))}
